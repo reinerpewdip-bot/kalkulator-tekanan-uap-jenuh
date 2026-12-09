@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator & Materi Tekanan Uap Jenuh</title>
+  <style>
+    :root {
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #161616;
+      --muted: #525252;
+      --border: #e0e0e0;
+      --accent-bg: #edf5ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-bg);
+      color: #002d9c;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.2rem 0 0.5rem;
+      color: var(--text);
+    }
+
+    /* Form Kalkulator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    input, select {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #8d8d8d;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.15);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Hasil Kalkulasi */
+    .result-box {
+      margin-top: 1.5rem;
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 1.2rem;
+      border-radius: 8px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .result-item {
+      background: white;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #d0e2ff;
+    }
+
+    .result-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .result-item strong {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    /* Materi */
+    .formula-box {
+      background: #f8f9fa;
+      border: 1px dashed #a8a8a8;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      margin: 0.8rem 0;
+      overflow-x: auto;
+    }
+
+    ul {
+      margin-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    th {
+      background: var(--accent-bg);
+      color: #002d9c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Kalkulator Tekanan Uap Jenuh Air</h1>
+      <p>Alat hitung praktis berbasis Persamaan Antoine lengkap dengan ringkasan materi termodinamika</p>
+    </header>
+
+    <!-- BAGIAN KALKULATOR -->
+    <section class="card">
+      <h2>1. Kalkulator Tekanan Uap Jenuh (e<sub>s</sub>)</h2>
+      
+      <div class="calc-grid">
+        <div class="form-group">
+          <label for="tempInput">Masukkan Suhu (T):</label>
+          <input type="number" id="tempInput" value="25" step="0.1" placeholder="Contoh: 25">
+        </div>
+
+        <div class="form-group">
+          <label for="unitSelect">Satuan Suhu:</label>
+          <select id="unitSelect">
+            <option value="C" selected>Celcius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+            <option value="F">Fahrenheit (°F)</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="hitungTekananUap()">Hitung Tekanan Uap Jenuh</button>
+
+      <div class="result-box" id="resultBox">
+        <strong>Hasil Perhitungan pada Suhu <span id="displayTemp">25.00 °C</span>:</strong>
+        <div class="result-grid">
+          <div class="result-item">
+            <span>Kilopascal (kPa)</span>
+            <strong id="resKpa">3.169 kPa</strong>
+          </div>
+          <div class="result-item">
+            <span>Hektopascal / mbar</span>
+            <strong id="resHpa">31.69 hPa</strong>
+          </div>
+          <div class="result-item">
+            <span>Milimeter Raksa (mmHg)</span>
+            <strong id="resMmhg">23.77 mmHg</strong>
+          </div>
+          <div class="result-item">
+            <span>Atmosfer (atm)</span>
+            <strong id="resAtm">0.0313 atm</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN MATERI -->
+    <section class="card">
+      <h2>2. Materi: Tekanan Uap Jenuh</h2>
+
+      <h3>A. Pengertian Tekanan Uap Jenuh</h3>
+      <p>
+        <strong>Tekanan uap jenuh</strong> (<em>saturation vapor pressure</em>) adalah tekanan maksimum yang diberikan oleh uap suatu zat cair ketika berada dalam keadaan <strong>setimbang dinamis</strong> dengan fase cairnya di dalam ruang tertutup pada suhu tertentu.
+      </p>
+      <p style="margin-top: 0.6rem;">
+        Pada kondisi jenuh, laju penguapan (molekul cair berubah menjadi gas) sama persis dengan laju pengembunan (molekul gas kembali menjadi cair). Jika uap air ditambahkan lagi pada suhu yang sama, kelebihan uap tersebut akan langsung mengembun menjadi titik-titik air.
+      </p>
+
+      <h3>B. Faktor yang Memengaruhi</h3>
+      <ul>
+        <li><strong>Suhu (Temperatur):</strong> Semakin tinggi suhu, energi kinetik molekul semakin besar sehingga semakin banyak molekul yang lepas menjadi uap. Akibatnya, tekanan uap jenuh meningkat secara eksponensial.</li>
+        <li><strong>Jenis Zat Cair:</strong> Zat dengan gaya antarmolekul lemah (seperti alkohol atau eter) lebih mudah menguap sehingga memiliki tekanan uap jenuh lebih tinggi dibandingkan air pada suhu yang sama.</li>
+        <li><strong>Tidak Bergantung Volume Wadah:</strong> Selama masih terdapat fase cair dan uap dalam kesetimbangan, memperbesar atau memperkecil wadah tidak mengubah tekanan uap jenuhnya.</li>
+      </ul>
+
+      <h3>C. Hubungan dengan Titik Didih</h3>
+      <p>
+        Suatu zat cair akan <strong>mendidih</strong> apabila tekanan uap jenuhnya sama dengan tekanan udara luar di sekitarnya. Pada tekanan permukaan laut standar (1 atm = 101,325 kPa = 760 mmHg), air mendidih tepat pada suhu <strong>100 °C</strong>. Di pegunungan dengan tekanan udara lebih rendah, air mendidih di bawah 100 °C.
+      </p>
+
+      <h3>D. Rumus Perhitungan (Persamaan Antoine)</h3>
+      <p>
+        Untuk menghitung tekanan uap jenuh air secara akurat pada rentang suhu 1 °C hingga 100 °C, digunakan <strong>Persamaan Antoine</strong>:
+      </p>
+      <div class="formula-box">
+        log₁₀(P) = A − [ B / (C + T) ]
+      </div>
+      <p>Keterangan konstanta untuk air (P dalam mmHg, T dalam °C):</p>
+      <ul>
+        <li><strong>A</strong> = 8,07131</li>
+        <li><strong>B</strong> = 1730,63</li>
+        <li><strong>C</strong> = 233,426</li>
+      </ul>
+
+      <h3>E. Tabel Referensi Tekanan Uap Jenuh Air</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Suhu (°C)</th>
+            <th>Tekanan (kPa)</th>
+            <th>Tekanan (mmHg)</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0 °C</td>
+            <td>0,611 kPa</td>
+            <td>4,58 mmHg</td>
+            <td>Titik beku air</td>
+          </tr>
+          <tr>
+            <td>20 °C</td>
+            <td>2,338 kPa</td>
+            <td>17,54 mmHg</td>
+            <td>Suhu ruang sejuk</td>
+          </tr>
+          <tr>
+            <td>25 °C</td>
+            <td>3,169 kPa</td>
+            <td>23,77 mmHg</td>
+            <td>Suhu standar laboratorium</td>
+          </tr>
+          <tr>
+            <td>37 °C</td>
+            <td>6,280 kPa</td>
+            <td>47,10 mmHg</td>
+            <td>Suhu tubuh manusia</td>
+          </tr>
+          <tr>
+            <td>100 °C</td>
+            <td>101,325 kPa</td>
+            <td>760,00 mmHg</td>
+            <td>Titik didih normal (1 atm)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    function hitungTekananUap() {
+      const inputVal = parseFloat(document.getElementById('tempInput').value);
+      const unit = document.getElementById('unitSelect').value;
+
+      if (isNaN(inputVal)) {
+        alert("Mohon masukkan angka suhu yang valid.");
+        return;
+      }
+
+      // Konversi semua input suhu ke Celcius
+      let tempC = inputVal;
+      if (unit === 'K') {
+        tempC = inputVal - 273.15;
+      } else if (unit === 'F') {
+        tempC = (inputVal - 32) * (5 / 9);
+      }
+
+      // Validasi batas wajar air cair/uap
+      if (tempC < -50 || tempC > 374) {
+        alert("Masukkan suhu antara -50°C hingga 374°C (titik kritis air).");
+        return;
+      }
+
+      // Persamaan Antoine (untuk T <= 100°C dan T > 100°C)
+      let A, B, C;
+      if (tempC <= 100) {
+        A = 8.07131;
+        B = 1730.63;
+        C = 233.426;
+      } else {
+        // Konstanta Antoine untuk air suhu 100°C - 374°C
+        A = 8.14019;
+        B = 1810.94;
+        C = 244.485;
+      }
+
+      // Hitung P dalam mmHg
+      const logP = A - (B / (C + tempC));
+      const pMmhg = Math.pow(10, logP);
+
+      // Konversi ke satuan lain
+      const pKpa = pMmhg * 0.133322368;
+      const pHpa = pKpa * 10;
+      const pAtm = pMmhg / 760;
+
+      // Tampilkan ke layar
+      document.getElementById('displayTemp').innerText = `${tempC.toFixed(2)} °C`;
+      document.getElementById('resKpa').innerText = `${pKpa.toFixed(3)} kPa`;
+      document.getElementById('resHpa').innerText = `${pHpa.toFixed(2)} hPa`;
+      document.getElementById('resMmhg').innerText = `${pMmhg.toFixed(2)} mmHg`;
+      document.getElementById('resAtm').innerText = `${pAtm.toFixed(4)} atm`;
+    }
+
+    // Jalankan otomatis saat halaman pertama kali dimuat
+    window.onload = hitungTekananUap;
+  </script>
+
+</body>
+</html>
